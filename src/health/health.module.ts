@@ -1,7 +1,27 @@
-import { Controller, Get, Module, ServiceUnavailableException } from '@nestjs/common';
+import { Controller, Get, HttpCode, Module, ServiceUnavailableException, VERSION_NEUTRAL } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Public } from '../security/security.decorators';
 import { PrismaService } from '../database/prisma.module';
+
+@Controller({ version: VERSION_NEUTRAL })
+export class RootController {
+  @Public()
+  @Get()
+  root() {
+    return {
+      service: 'Kathir Travels API',
+      status: 'running',
+      health: '/api/v1/health/ready',
+      docs: '/api/docs',
+      webApp: 'http://localhost:3000',
+    };
+  }
+
+  @Public()
+  @Get('favicon.ico')
+  @HttpCode(204)
+  favicon() {}
+}
 
 @ApiTags('health')
 @Controller({ path: 'health', version: '1' })
@@ -37,5 +57,5 @@ export class HealthController {
   }
 }
 
-@Module({ controllers: [HealthController] })
+@Module({ controllers: [RootController, HealthController] })
 export class HealthModule {}

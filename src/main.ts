@@ -15,7 +15,7 @@ async function bootstrap() {
   const origins = (process.env.WEB_ORIGINS ?? 'http://localhost:3000').split(',').map((s) => s.trim());
   const isDev = process.env.NODE_ENV !== 'production';
   app.enableCors({ origin: isDev ? true : origins, credentials: true, methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'], allowedHeaders: ['Content-Type','Authorization','Idempotency-Key','X-Request-Id'] });
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix('api', { exclude: ['/', 'favicon.ico'] });
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true, transformOptions: { enableImplicitConversion: true } }));
   const swagger = new DocumentBuilder().setTitle('Kathir Travels API').setDescription('Guest booking, driver dispatch and taxi operations API').setVersion('1.0').addCookieAuth('kathir_admin_session').addCookieAuth('kathir_driver_session').build();
